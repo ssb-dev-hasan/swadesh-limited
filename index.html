@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>স্বদেশ - ডেমো</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
+body{margin:0;background:#E6F4F2;color:#12312E}
+.app{max-width:430px;margin:auto;background:#F7FAF9;min-height:100vh;position:relative;padding-bottom:78px}
+header{background:linear-gradient(135deg,#003F3F,#005B5C 45%,#00A99D);color:#fff;padding:18px;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.avatar{width:48px;height:48px;border-radius:50%;background:#fff;color:#005B5C;display:grid;place-items:center;font-weight:700}
+.wallet{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:8px 12px;border-radius:14px;text-align:right}
+.search{margin-top:16px;background:#fff;border-radius:14px;padding:13px;color:#6B7A73}
+.banner{margin:16px;background:linear-gradient(135deg,#005B5C,#00A99D);color:#fff;border-radius:20px;padding:20px}
+h2{margin:18px 16px 10px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 16px}
+.sec{text-align:center;font-size:12px;cursor:pointer}
+.icon{width:62px;height:62px;margin:auto;background:#E6F4F2;border-radius:50%;display:grid;place-items:center;font-size:27px}
+.cards{display:flex;gap:12px;overflow:auto;padding:0 16px}
+.card{min-width:220px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 18px rgba(0,91,92,.08)}
+.btn{background:linear-gradient(90deg,#005B5C,#00A99D);color:#fff;border:0;width:100%;padding:12px;border-radius:12px;font-weight:700;cursor:pointer}
+.page{display:none}.page.active{display:block}
+.box{background:#fff;margin:16px;padding:16px;border-radius:18px;box-shadow:0 4px 18px rgba(0,91,92,.08)}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #CFE6E2;border-radius:12px}
+.tabs{display:flex;gap:8px;margin:16px}.tabs button{flex:1;padding:11px;border-radius:12px;border:1px solid #00A99D;background:#fff;color:#005B5C;font-weight:700}
+.tabs button.on{background:#005B5C;color:#fff}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #E1EEEC}
+nav button{background:none;border:0;color:#5B6B67;font-weight:600;cursor:pointer}
+nav button.on{color:#005B5C}
+.plus{background:linear-gradient(135deg,#005B5C,#00A99D)!important;color:#fff!important;width:52px;height:52px;border-radius:50%;font-size:26px;margin-top:-24px}
+.badge{background:#E6F4F2;color:#005B5C;padding:3px 9px;border-radius:20px;font-size:12px}
+.msg{background:#E6F4F2;padding:10px;border-radius:14px;margin:8px 0}
+.switch{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HOME -->
+<section id="home" class="page active">
+<header>
+<div class="top"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">র</div><div>আসসালামু আলাইকুম<br><b>রাহাত হোসেন</b><br><small>ঢাকা, বাংলাদেশ</small></div></div>
+<div class="wallet">ওয়ালেট ব্যালেন্স<br><b>৳ ১,২৫০</b><br><small>২৫০ পয়েন্ট</small></div></div>
+<div class="search">🔍 কি সার্ভিস খুঁজছেন?</div>
+</header>
+<div class="banner"><h3>গ্রামের সব সার্ভিস এখন হাতের মুঠোয়!</h3><p>টেলিকম, বাজার, চাকরি, শিক্ষা ও ফিজিক্যাল সার্ভিস এক অ্যাপেই</p><button class="btn" style="background:#fff;color:#005B5C;width:auto;padding:10px 18px">এখনই দেখুন</button></div>
+<h2>সব সার্ভিস</h2><div class="grid" id="sections"></div>
+<h2>জনপ্রিয় সার্ভিস</h2>
+<div class="cards">
+<div class="card">🛒<h3>বাজার এনে দেওয়া</h3><p>⭐ ৪.৯ (২৩০)<br>ছবি ও মেমো সহ</p><b>৳৫০ থেকে</b><button class="btn" onclick="showPage('order')">বুক করুন</button></div>
+<div class="card">💊<h3>ওষুধ এনে দেওয়া</h3><p>⭐ ৪.৮ (১৮০)<br>প্রেসক্রিপশন লাগলে বাধ্যতামূলক</p><b>৳৫০ থেকে</b><button class="btn" onclick="showPage('order')">বুক করুন</button></div>
+<div class="card">🔧<h3>বাসার ইলেকট্রিক মিস্ত্রি</h3><p>⭐ ৪.৮ (১২০)</p><b>৳৩০০ থেকে</b><button class="btn" onclick="showPage('order')">বুক করুন</button></div>
+</div>
+</section>
+
+<!-- SECTION -->
+<section id="sectionPage" class="page">
+<header><button onclick="showPage('home')" style="background:none;border:0;color:#fff;font-size:20px">←</button><h2 id="sectionTitle" style="margin:8px 0;color:#fff"></h2></header>
+<div class="tabs"><button class="on" onclick="tab(this)">কাজ করিয়ে নিতে চাই</button><button onclick="tab(this)">কাজ করতে চাই</button></div>
+<div id="serviceList"></div>
+</section>
+
+<!-- WALLET -->
+<section id="wallet" class="page">
+<header><h2 style="color:#fff;margin:0">আমার ওয়ালেট</h2><p>আসল টাকা ব্যাংক Escrow-তে, এখানে শুধু হিসাবের পয়েন্ট</p></header>
+<div class="box"><p>মোট ব্যালেন্স</p><h1>৳ ১,২৫০</h1><p><span class="badge">হোল্ড: ৳৫০০</span> <span class="badge">রিলিজযোগ্য: ৳৭৫০</span></p>
+<button class="btn">ডিপোজিট করুন</button><br><br><button class="btn">ভেরিফাই করা অ্যাকাউন্টে উইথড্র</button>
+<p><small>উইথড্র শুধু ভেরিফাই করা ব্যাংক/বিকাশেই যাবে</small></p></div>
+<div class="box"><h3>কনফার্ম বুকিং, টাকা Escrow-তে</h3><p>বাজার অর্ডার #SW-101 - ৳২,০০০ হোল্ড</p></div>
+<div class="box"><h3>রিলিজ হওয়া হিস্টরি</h3><p>টেলিকম অফার - ৳৪৯৯ রিলিজ হয়েছে</p></div>
+</section>
+
+<!-- CREATE POST -->
+<section id="create" class="page">
+<header><h2 style="color:#fff;margin:0">পোস্ট দিন</h2></header>
+<div class="box">
+<label>পোস্টের ধরন</label><select><option>কাজ করতে চাই, লিমিট নেই</option><option>কাজ করিয়ে নিতে চাই, সর্বোচ্চ ৫টা পাবলিক</option></select>
+<label>শিরোনাম</label><input placeholder="যেমন: বাজার করে ঘরে পৌঁছে দেবো">
+<label>বিস্তারিত</label><textarea rows="4" placeholder="কি সার্ভিস দেবেন / কি লাগবে লিখুন"></textarea>
+<label>দাম</label><input placeholder="৳">
+<label>কতক্ষণ পাবলিক থাকবে?</label><select><option>১ ঘণ্টা</option><option>৬ ঘণ্টা</option><option selected>২৪ ঘণ্টা</option><option>৩ দিন</option><option>৭ দিন</option><option>১৫ দিন</option><option>৩০ দিন</option><option>নিজের মতো সময়</option></select>
+<div class="switch"><span>পাবলিক করুন</span><input type="checkbox" checked style="width:auto"></div>
+<button class="btn" onclick="alert('ডেমো: পোস্ট পাবলিক হয়েছে, টাইমার শুরু')">পোস্ট পাবলিক করুন</button>
+</div>
+</section>
+
+<!-- ORDER ROOM -->
+<section id="order" class="page">
+<header><h2 style="color:#fff;margin:0">প্রাইভেট অর্ডার রুম</h2><p>বাজার অর্ডার #SW-101 • টাকা Escrow-তে হোল্ড</p></header>
+<div class="box">
+<div class="msg">ক্রেতা: চাল ৫ কেজি, ডিম ১ ডজন, মুরগি ১টা লাগবে।</div>
+<div class="msg">সার্ভিসম্যান: ঠিক আছে, কেনার পর ছবি ও মেমো পাঠাচ্ছি। 📷</div>
+<div class="msg">সার্ভিসম্যান: মুরগি ৬৫০ টাকা, ছবি দিলাম। নেবো?</div>
+<p><span class="badge">ডেলিভারি OTP: ৪৮২১</span></p>
+<input placeholder="মেসেজ লিখুন">
+<button class="btn">পাঠান</button><br><br>
+<button class="btn" onclick="alert('ডেমো: টাকা রিলিজ হয়েছে')">ঠিক আছে, টাকা রিলিজ করুন</button>
+</div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+<header><div class="avatar">র</div><h2 style="color:#fff;margin:10px 0 0">রাহাত হোসেন ✔ ফেস ভেরিফাইড</h2><p>ব্যাজ: নিয়মিত ক্রেতা • ⭐ ৪.৯</p></header>
+<div class="box"><h3>আমার অফার / আমার পোস্ট</h3><p>গ্রামীণ ৪০ জিবি - ৪৯৯ টাকা <span class="badge">পাবলিক • আর ৫ ঘণ্টা ৩২ মিনিট</span></p><button class="btn">প্রাইভেট করুন</button><br><br><button class="btn">দাম এডিট করুন</button></div>
+<div class="box" onclick="showPage('admin')"><h3>অ্যাডমিন ডেমো দেখুন →</h3></div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="page">
+<header><h2 style="color:#fff;margin:0">অ্যাডমিন প্যানেল ডেমো</h2><p>সেকশন যোগ, ON/OFF, উপরে-নিচে, পিন</p></header>
+<div class="box"><h3>নতুন সেকশন / সার্ভিস যোগ করুন</h3><input placeholder="সার্ভিসের নাম"><input placeholder="কমিশন %"><button class="btn" onclick="alert('ডেমো: সার্ভিস হোমপেজে যোগ হয়েছে')">সেভ করুন</button></div>
+<div class="box" id="adminList"></div>
+</section>
+
+<nav>
+<button class="on" onclick="showPage('home',this)">🏠<br>হোম</button>
+<button onclick="showPage('wallet',this)">👛<br>ওয়ালেট</button>
+<button class="plus" onclick="showPage('create')">+</button>
+<button onclick="showPage('order',this)">📋<br>অর্ডার</button>
+<button onclick="showPage('profile',this)">👤<br>প্রোফাইল</button>
+</nav>
+</div>
+
+<script>
+const data=[
+["📱","টেলিকম বাজার",["গ্রামীণ অফার","বাংলালিংক অফার","রবি অফার","বিল পেমেন্ট"]],
+["🧺","পণ্যের বাজার",["সবজি ও ফল","ঘি ও মধু","শাড়ি ও হস্তশিল্প","শুঁটকি"]],
+["📄","সরকারি কাগজপত্র",["TIN ও রিটার্ন","NID সংশোধন","জন্ম নিবন্ধন","পাসপোর্ট আবেদন"]],
+["💼","চাকরি ও পড়াশোনা",["চাকরির আবেদন","CV বানানো","ভর্তির আবেদন","রেজাল্ট তোলা"]],
+["🎨","ডিজাইন ও লেখালেখি",["লোগো","ব্যানার","টাইপিং","দরখাস্ত"]],
+["💻","ফ্রিল্যান্সার সার্ভিস",["ডাটা এন্ট্রি","ওয়েবসাইট","ভিডিও এডিটিং","ছবি এডিটিং"]],
+["🗣️","পরামর্শ সার্ভিস",["উকিল পরামর্শ","ট্যাক্স পরামর্শ","জমির পরামর্শ","ভিসা পরামর্শ"]],
+["📚","অনলাইন শিক্ষা",["প্রাইভেট","কুরআন শিক্ষা","ইংরেজি","কম্পিউটার"]],
+["🛒","ফিজিক্যাল: বাজার ও এনে দেওয়া",["বাজার করে দেওয়া","ওষুধ এনে দেওয়া","গ্যাস ও পানি","কুরিয়ার পিকআপ","ফটোকপি এনে দেওয়া","কেক ও গিফট"]],
+["🏢","ফিজিক্যাল: লাইন ও অফিস",["লাইনে দাঁড়ানো","কাগজ জমা ও সংগ্রহ","বিল জমা","টিকেট সংগ্রহ"]],
+["🏠","ফিজিক্যাল: বাসার কাজ",["বাসা পরিষ্কার","রান্না করে দেওয়া","প্লাম্বার","ইলেকট্রিশিয়ান","এসি সার্ভিস"]],
+["❤️","বড়দের সঙ্গ ও যত্ন",["হাঁটতে সঙ্গ","হাসপাতালে সঙ্গে যাওয়া","পোষা প্রাণীর যত্ন","গাছে পানি দেওয়া"]]
+];
+const secBox=document.getElementById('sections');
+data.forEach((s,i)=>{secBox.innerHTML+=`<div class="sec" onclick="openSection(${i})"><div class="icon">${s[0]}</div>${s[1]}</div>`});
+function openSection(i){
+document.getElementById('sectionTitle').innerText=data[i][1];
+let html='';
+data[i][2].forEach(name=>{html+=`<div class="box"><h3>${name}</h3><p>⭐ ৪.৯ • ১২০টা কাজ সম্পূর্ণ<br>ফেস ভেরিফাইড ✔</p><b>৫০০ টাকা থেকে শুরু</b><br><br><button class="btn" onclick="showPage('order')">বুক করুন</button></div>`});
+document.getElementById('serviceList').innerHTML=html;
+showPage('sectionPage');
+}
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+window.scrollTo(0,0);
+}
+function tab(btn){btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+document.getElementById('adminList').innerHTML=data.map(s=>`<div class="switch"><span>${s[0]} ${s[1]}</span><span>⬆️ ⬇️ 📌 <input type="checkbox" checked style="width:auto"></span></div>`).join('');
+</script>
+</body>
+</html>

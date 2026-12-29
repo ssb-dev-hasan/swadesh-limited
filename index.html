@@ -1,146 +1,183 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
+<html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SWADESH LIMITED</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#eef5f2;color:#123}
-header{background:linear-gradient(135deg,#004d40,#00796b,#00a896);color:#fff;padding:18px}
-.logo{font-size:28px;font-weight:900;letter-spacing:2px}
-.logo small{display:block;font-size:11px;letter-spacing:6px}
-.wrap{max-width:520px;margin:auto;padding:14px 14px 90px}
-input,select,textarea,button{width:100%;padding:13px;margin:6px 0;border:1px solid #cfe3dc;border-radius:14px;font-size:16px}
-button{background:linear-gradient(135deg,#00695c,#00a896);color:#fff;border:0;font-weight:700;cursor:pointer}
-.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 18px #0001}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sec{background:#fff;border-radius:16px;padding:16px;cursor:pointer;border:1px solid #dcebe5}
-.sec b{color:#00695c}
-.tabs{display:flex;gap:8px}.tabs button{background:#fff;color:#00695c;border:1px solid #9fc9bd}
-.tabs button.on{background:linear-gradient(135deg,#00695c,#00a896);color:#fff}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #ddd;z-index:50}
-nav button{width:auto;background:none;color:#00695c}
-.plus{background:linear-gradient(135deg,#00695c,#00a896)!important;color:#fff!important;width:56px!important;height:56px;border-radius:50%;font-size:28px;margin-top:-28px}
-.wallet{background:linear-gradient(135deg,#004d40,#00796b,#00a896);color:#fff}
-.badge{color:#00796b;font-weight:700}
-.hide{display:none}small{color:#567}
-.row{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0}
-#splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;background:linear-gradient(135deg,#004d40,#00796b,#00a896);animation:splashOut .8s ease 3.2s forwards}
-#splash .logo{font-size:44px;font-weight:900;letter-spacing:4px;animation:logoIn 1.4s ease both}
-#splash .logo small{display:block;font-size:14px;letter-spacing:12px;margin-top:6px}
-#splash .line{width:0;height:3px;background:#fff;margin:18px auto;animation:lineIn 1.2s ease .8s forwards}
-#splash p{opacity:0;animation:fadeIn 1s ease 1.4s forwards}
-@keyframes logoIn{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:none}}
-@keyframes lineIn{to{width:180px}}
-@keyframes fadeIn{to{opacity:1}}
-@keyframes splashOut{to{opacity:0;visibility:hidden}}
-#welcome{position:fixed;inset:0;z-index:98;display:flex;flex-direction:column;justify-content:center;padding:28px;color:#fff;background:linear-gradient(160deg,#004d40,#00796b 55%,#00a896)}
-#welcome h1{font-size:40px;letter-spacing:3px;margin:0}
-#welcome h1 small{display:block;font-size:13px;letter-spacing:11px}
+*{box-sizing:border-box;font-family:'Noto Sans Bengali',Arial,sans-serif}
+body{margin:0;background:linear-gradient(180deg,#dff3ec,#f4faf7 40%,#eef7f3);color:#073b32}
+.wrap{max-width:520px;margin:auto;padding:18px 16px 96px}
+.logo{font-family:Georgia,serif;font-size:34px;letter-spacing:2px;color:#00594c;line-height:1}
+.logo small{display:block;font-size:13px;letter-spacing:10px;margin-top:4px}
+.logo small:before,.logo small:after{content:"— "}
+.top{display:flex;justify-content:space-between;align-items:start}
+.iconBtn{width:46px;height:46px;border-radius:50%;background:#fff;border:0;font-size:20px;box-shadow:0 3px 12px #00594c22}
+h2{margin:18px 0 6px;font-size:21px}
+.search{display:flex;background:#fff;border-radius:18px;padding:6px;box-shadow:0 4px 16px #00594c18;margin:16px 0}
+.search input{flex:1;border:0;outline:0;font-size:17px;padding:10px;background:none}
+.search button{width:52px;border:0;border-radius:14px;background:linear-gradient(135deg,#00796b,#00a896);color:#fff;font-size:20px}
+.tabs{display:flex;background:#fff;border-radius:18px;padding:5px;box-shadow:0 4px 16px #00594c14}
+.tabs button{flex:1;padding:14px;border:0;border-radius:14px;background:none;font-size:17px;color:#073b32}
+.tabs button.on{background:linear-gradient(135deg,#00695c,#00a896);color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.sec{background:#fff;border-radius:18px;padding:14px 4px;text-align:center;box-shadow:0 3px 12px #00594c12;cursor:pointer;font-size:13px}
+.sec .ic{width:58px;height:58px;margin:0 auto 8px;border-radius:50%;background:#dff3ec;display:flex;align-items:center;justify-content:center;font-size:27px}
+.banner{margin-top:18px;border-radius:22px;padding:22px;color:#fff;background:radial-gradient(circle at 85% 30%,#00bfa5,#00796b 45%,#004d40)}
+.banner button{background:#fff;color:#00695c;border:0;padding:11px 18px;border-radius:24px;font-weight:700}
+.card{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 4px 16px #00594c14}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #cfe8df;border-radius:14px;font-size:16px;background:#fff}
+.btn{width:100%;padding:14px;margin:6px 0;border:0;border-radius:16px;background:linear-gradient(135deg,#00695c,#00a896);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.hide{display:none}small{color:#5b7a72}
+.svc{display:flex;justify-content:space-between;align-items:center}
+.svc button{width:auto;padding:10px 16px}
+.badge{color:#009688;font-weight:700}
+.avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#00796b,#00a896);color:#fff;font-size:36px;display:flex;align-items:center;justify-content:center;position:relative}
+.avatar:after{content:"✔";position:absolute;right:0;bottom:0;background:#00a896;border:3px solid #fff;border-radius:50%;width:24px;height:24px;font-size:13px;display:flex;align-items:center;justify-content:center}
+.vrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eef4f1}
+.vrow .ic{width:44px;height:44px;border-radius:12px;background:#e6f5f0;display:flex;align-items:center;justify-content:center;font-size:20px}
+.check{margin-left:auto;width:28px;height:28px;border-radius:50%;background:#00a896;color:#fff;display:flex;align-items:center;justify-content:center}
+.wallet{border-radius:22px;padding:20px;color:#fff;background:radial-gradient(circle at 90% 20%,#00bfa5,#00796b 45%,#004d40);box-shadow:0 10px 24px #004d4040}
+.wallet .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.wallet .box{background:#ffffff22;border:1px solid #ffffff33;border-radius:14px;padding:12px}
+.wallet .row2{display:flex;gap:10px}.wallet .row2 button{flex:1;padding:13px;border-radius:26px;border:1px solid #ffffff88;background:transparent;color:#fff;font-weight:700}
+.wallet .row2 button:first-child{background:#fff;color:#00695c}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:6px}
+.filters button{padding:9px 16px;border-radius:12px;border:1px solid #cfe8df;background:#fff;white-space:nowrap}
+.filters button.on{background:#00796b;color:#fff}
+.txn{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 3px 12px #00594c10}
+.txn .ic{width:44px;height:44px;border-radius:50%;background:#e6f5f0;display:flex;align-items:center;justify-content:center;font-size:19px}
+.txn b{margin-left:auto;color:#00796b}.txn b.neg{color:#c62828}.txn b.hold{color:#ef8f00}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;align-items:end;padding:10px 6px;border-top:1px solid #e2efe9;z-index:50}
+nav button{background:none;border:0;color:#5b7a72;font-size:13px}
+nav button span{display:block;font-size:22px}
+.plus{width:62px;height:62px;border-radius:50%!important;background:linear-gradient(135deg,#00796b,#00a896)!important;color:#fff!important;font-size:30px!important;margin-top:-34px;box-shadow:0 8px 20px #00796b55}
+#splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;background:radial-gradient(circle at 80% 10%,#00bfa5,#00796b 45%,#003d33);animation:out .8s ease 3.2s forwards}
+#splash .logo{color:#fff;font-size:46px;animation:in 1.4s ease both}
+#splash .line{width:0;height:3px;background:#fff;margin:18px auto;animation:line 1.2s ease .8s forwards}
+#splash p{opacity:0;animation:fade 1s ease 1.4s forwards}
+@keyframes in{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1}}
+@keyframes line{to{width:190px}}@keyframes fade{to{opacity:1}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+#welcome{position:fixed;inset:0;z-index:98;display:flex;flex-direction:column;justify-content:center;padding:28px;color:#fff;background:radial-gradient(circle at 85% 8%,#00bfa5,#00796b 45%,#003d33)}
+#welcome .logo{color:#fff;font-size:42px}
 #welcome .white{background:#fff;color:#00695c}
 #welcome .ghost{background:transparent;border:2px solid #fff;color:#fff}
-#welcome .demo{background:#00332b;color:#fff;border:1px dashed #7fd1c0}
-</style>
-</head>
-<body>
+#welcome .demo{background:#00332b;border:1px dashed #7fd1c0;color:#fff}
+</style></head><body>
 
-<div id="splash">
-  <div class="logo">SWADESH<small>LIMITED</small></div>
-  <div class="line"></div>
-  <p>সেবা আপনার হাতের মুঠোয়</p>
-</div>
+<div id="splash"><div class="logo">SWADESH<small>LIMITED</small></div>
+<div class="line"></div><p>সেবা আপনার হাতের মুঠোয়</p></div>
 
 <div id="welcome">
-  <h1>SWADESH<small>LIMITED</small></h1>
-  <p>যাচাই করা মানুষ, নিরাপদ টাকা, নিশ্চিন্ত সেবা।</p>
-  <button class="white" onclick="startAuth()">নতুন অ্যাকাউন্ট খুলুন</button>
-  <button class="ghost" onclick="startAuth()">আগের অ্যাকাউন্টে সাইন ইন</button>
-  <button class="demo" onclick="demoLogin()">ডেমো লগইন, যাচাই ছাড়াই ঢুকুন</button>
-  <small style="color:#dff3ee">আসল অ্যাপে বিক্রেতা ও কাস্টমার সবাইকে NID ও ফেস ভেরিফিকেশন করতে হবে</small>
+<div class="logo">SWADESH<small>LIMITED</small></div>
+<p>যাচাই করা মানুষ, নিরাপদ টাকা, নিশ্চিন্ত সেবা।</p>
+<button class="btn white" onclick="startAuth()">নতুন অ্যাকাউন্ট খুলুন</button>
+<button class="btn ghost" onclick="startAuth()">আগের অ্যাকাউন্টে সাইন ইন</button>
+<button class="btn demo" onclick="demoLogin()">ডেমো লগইন, যাচাই ছাড়াই ঢুকুন</button>
+<small style="color:#cdeedd">আসল অ্যাপে সবার NID ও ফেস ভেরিফিকেশন বাধ্যতামূলক</small>
 </div>
 
-<header><div class="logo">SWADESH<small>LIMITED</small></div><p>সেবা আপনার হাতের মুঠোয়</p></header>
 <div class="wrap">
+<div class="top"><div class="logo">SWADESH<small>LIMITED</small></div>
+<div><button class="iconBtn">🔔</button> <button class="iconBtn" onclick="show('profile')">👤</button></div></div>
 
 <section id="auth" class="card hide">
 <h2>অ্যাকাউন্ট যাচাই বাধ্যতামূলক</h2>
 <input id="name" placeholder="NID অনুযায়ী পুরো নাম">
 <input id="nid" placeholder="NID / পাসপোর্ট নম্বর">
-<input id="phone" placeholder="মোবাইল নম্বর">
-<input id="email" placeholder="ইমেইল">
-<button onclick="alert('OTP পাঠানো হয়েছে। ডেমো OTP: 1234')">OTP পাঠান</button>
-<input id="otp" placeholder="OTP লিখুন (ডেমো: 1234)">
+<input id="phone" placeholder="মোবাইল নম্বর"><input id="email" placeholder="ইমেইল">
+<button class="btn" onclick="alert('OTP পাঠানো হয়েছে। ডেমো OTP: 1234')">OTP পাঠান</button>
+<input id="otp" placeholder="OTP (ডেমো: 1234)">
 <label>ফেস ভেরিফিকেশন, সরাসরি ক্যামেরা</label>
 <input type="file" accept="image/*" capture="user" id="face">
-<label>স্টেটমেন্ট আপলোড, সর্বশেষ ৩ মাস</label>
-<input type="file" id="statement">
+<label>স্টেটমেন্ট আপলোড, সর্বশেষ ৩ মাস</label><input type="file" id="statement">
 <input id="bank" placeholder="নিজের উইথড্র অ্যাকাউন্ট নম্বর">
 <input id="nominee" placeholder="নমিনির নাম ও সম্পর্ক">
 <label>নমিনির তথ্য আপলোড</label><input type="file">
-<button onclick="verify()">যাচাই সম্পূর্ণ করুন</button>
-<p id="authMsg"></p>
+<button class="btn" onclick="verify()">যাচাই সম্পূর্ণ করুন</button><p id="authMsg"></p>
 </section>
 
 <section id="home" class="hide">
-<input id="search" placeholder="খুঁজুন: প্লাম্বার, ভিসা, বাজার..." oninput="render()">
-<div class="tabs">
-<button id="tabOn" class="on" onclick="setType('online')">অনলাইন</button>
-<button id="tabOff" onclick="setType('offline')">অফলাইন</button>
-</div>
-<div id="sections" class="grid" style="margin-top:12px"></div>
+<p style="margin-top:22px">আসসালামু আলাইকুম,<br><b style="font-size:19px">আপনার সেবা, এখন এক অ্যাপে</b></p>
+<div class="search"><input id="search" placeholder="সেবা খুঁজুন..." oninput="render()"><button>⌕</button></div>
+<div class="tabs"><button id="tabOn" class="on" onclick="setType('online')">🌐 অনলাইন</button>
+<button id="tabOff" onclick="setType('offline')">☁ অফলাইন</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2>সব সেবা</h2><a href="#" onclick="search.value='';render();return false" style="color:#00796b">সব দেখুন ›</a></div>
+<div id="sections" class="grid"></div>
+<div class="banner"><h2 style="margin:0">বিদেশ ভ্রমণে সহায়তা</h2>
+<p>ভিসা থেকে টিকিট, সব একসাথে 🌍✈</p>
+<button onclick="search.value='ভিসা ও বিদেশ সেবা';render()">এখনই শুরু করুন ›</button></div>
 <div id="services"></div>
 </section>
 
-<section id="post" class="hide card">
+<section id="post" class="card hide">
 <h2>পণ্য / সার্ভিস পোস্ট করুন</h2>
 <select id="postService"></select>
 <input id="title" placeholder="পণ্য বা সার্ভিসের নাম">
 <input id="price" type="number" placeholder="দাম টাকা">
-<textarea id="desc" placeholder="বিস্তারিত"></textarea>
+<textarea placeholder="বিস্তারিত"></textarea>
 <label>ছবি সরাসরি অ্যাপ ক্যামেরায় তুলুন</label>
-<input type="file" accept="image/*" capture="environment" id="photo">
+<input type="file" accept="image/*" capture="environment">
 <label>কাস্টমার নিশ্চিত / আপত্তির সময়, দিন (১ থেকে ৭)</label>
 <input id="confirmDays" type="number" min="1" max="7" value="3">
-<button onclick="addPost()">পোস্ট প্রকাশ করুন</button>
+<button class="btn" onclick="addPost()">পোস্ট প্রকাশ করুন</button>
 <div id="posts"></div>
 </section>
 
 <section id="profile" class="hide">
-<div class="card"><h2 id="pName">ডেমো ব্যবহারকারী</h2><p id="verifyLine">ডেমো মোড</p></div>
-<div class="card wallet">
-<h3>ডিজিটাল ওয়ালেট</h3>
-<p>ওয়ালেট অ্যাকাউন্ট নম্বর<br><b>SLW 1002 4876 2024</b></p>
-<div class="row"><span>মোট ব্যালেন্স</span><b id="bal">৳ 25,480</b></div>
-<div class="row"><span>হোল্ডে থাকা টাকা</span><b id="hold">৳ 0</b></div>
-<div class="row"><span>রিলিজযোগ্য টাকা</span><b id="free">৳ 25,480</b></div>
-<p>রেজিস্টার্ড উইথড্র অ্যাকাউন্ট: <span id="pBank">****6789</span></p>
-<button onclick="txn('ডিপোজিট',1000)">ডিপোজিট ৳১,০০০</button>
-<button onclick="txn('উইথড্র',-1000)">উইথড্র ৳১,০০০</button>
+<div style="display:flex;gap:16px;align-items:center;margin-top:20px">
+<div class="avatar">👤</div>
+<div><h2 id="pName" style="margin:0">মোঃ আরিফ হোসেন</h2>
+<span class="badge">✔ যাচাইকৃত ব্যবহারকারী</span><br>
+<small>arif.hossain@gmail.com<br>+880 1712-345678</small></div></div>
+
+<div class="card"><h2 style="margin-top:0">🛡 যাচাইয়ের তালিকা</h2>
+<div class="vrow"><div class="ic">🪪</div><div>জাতীয় পরিচয়পত্র (NID)<br><small>যাচাই সম্পন্ন</small></div><div class="check">✔</div></div>
+<div class="vrow"><div class="ic">🛂</div><div>পাসপোর্ট<br><small>যাচাই সম্পন্ন</small></div><div class="check">✔</div></div>
+<div class="vrow"><div class="ic">📱</div><div>মোবাইল নম্বর<br><small>+880 1712-345678</small></div><div class="check">✔</div></div>
+<div class="vrow"><div class="ic">📍</div><div>ঠিকানা<br><small>যাচাই সম্পন্ন</small></div><div class="check">✔</div></div>
 </div>
-<div class="card"><h3>লেনদেনের হিস্টরি</h3><div id="history"></div></div>
-<div class="card"><h3>আমার অর্ডার ও Escrow</h3><div id="orders"></div></div>
+
+<div class="wallet">
+<div style="display:flex;justify-content:space-between"><b>👛 ডিজিটাল ওয়ালেট</b>
+<span><small style="color:#cdeedd">ওয়ালেট অ্যাকাউন্ট নম্বর</small><br>SWL 7845 2190 36 ⧉</span></div>
+<p style="margin:18px 0 2px">মোট ব্যালেন্স</p>
+<div id="bal" style="font-size:34px;font-weight:800">৳ ২৫,৪৫০.০০</div>
+<div class="cols">
+<div class="box">হোল্ডে থাকা টাকা<br><b id="hold">৳ ৩,২০০.০০</b></div>
+<div class="box">রিলিজযোগ্য টাকা<br><b id="free">৳ ২২,২৫০.০০</b></div></div>
+<div class="box" style="margin-bottom:14px">🏦 রেজিস্টার্ড উইথড্র অ্যাকাউন্ট<br><span id="pBank">বিকাশ •••• 3456</span> ›</div>
+<div class="row2"><button onclick="txn('ডিপোজিট',1000)">↓ ডিপোজিট</button>
+<button onclick="txn('উইথড্র',-1000)">↑ উইথড্র</button></div>
+</div>
+
+<h2>লেনদেনের হিস্টরি</h2><small>আপনার সব লেনদেন এক নজরে</small>
+<div class="filters" style="margin-top:10px">
+<button class="on">সব</button><button>ডিপোজিট</button><button>উইথড্র</button>
+<button>হোল্ড</button><button>রিলিজ</button></div>
+<div id="history"></div>
+<div class="card"><h2 style="margin-top:0">আমার অর্ডার ও Escrow</h2><div id="orders"></div></div>
 </section>
 
-<section id="support" class="hide card">
+<section id="support" class="card hide">
 <h2>সহায়তা</h2><p>সব কথা অ্যাপের চ্যাটেই হবে, চ্যাটই প্রমাণ।</p>
 <textarea placeholder="আপনার সমস্যা লিখুন"></textarea>
-<button onclick="alert('সাপোর্টে পাঠানো হয়েছে')">পাঠান</button>
-<h3>নতুন সার্ভিসের প্রস্তাব</h3>
-<input placeholder="সার্ভিসের নাম">
-<button onclick="alert('প্রস্তাব পাঠানো হয়েছে, যাচাই করে বৈধ হলে যুক্ত হবে')">আমাদের কাছে পাঠান</button>
+<button class="btn" onclick="alert('সাপোর্টে পাঠানো হয়েছে')">পাঠান</button>
+<h2>নতুন সার্ভিসের প্রস্তাব</h2><input placeholder="সার্ভিসের নাম">
+<button class="btn" onclick="alert('প্রস্তাব পাঠানো হয়েছে, যাচাই করে বৈধ হলে যুক্ত হবে')">আমাদের কাছে পাঠান</button>
 </section>
 </div>
 
 <nav>
-<button onclick="show('home')">হোম</button>
-<button onclick="show('home')">সার্ভিস</button>
+<button onclick="show('home')"><span>⌂</span>হোম</button>
+<button onclick="show('home')"><span>▦</span>সার্ভিস</button>
 <button class="plus" onclick="show('post')">+</button>
-<button onclick="show('support')">সহায়তা</button>
-<button onclick="show('profile')">প্রোফাইল</button>
+<button onclick="show('support')"><span>🎧</span>সহায়তা</button>
+<button onclick="show('profile')"><span>👤</span>প্রোফাইল</button>
 </nav>
 
 <script>
+const ICONS={"ভিসা ও বিদেশ সেবা":"🌐","টিকিট ও হোটেল":"✈","বিদেশে চিকিৎসা":"✚","কার্গো ও আমদানি":"🚚","টেলিকম বাজার":"📱","ফ্রিল্যান্সার সার্ভিস":"💻","শিক্ষা ও পরামর্শ":"🎓","সরকারি কাগজপত্র":"📄","ফিজিক্যাল সার্ভিস":"🛒","পণ্যের বাজার":"🥬","বাসা ও সম্পত্তি":"🏠","মেরামত সেবা":"🔧","বাসার কাজ":"🧹","যাতায়াত ও শ্রম":"🛺","খাবার ও অনুষ্ঠান":"🎂","গাড়ি":"🚗"};
 const DATA={
 online:{
 "ভিসা ও বিদেশ সেবা":["স্টুডেন্ট ভিসা","ট্যুরিস্ট ভিসা","ওয়ার্ক ভিসা","হজ ও ওমরাহ","ভিসা পরামর্শ"],
@@ -160,53 +197,51 @@ offline:{
 "যাতায়াত ও শ্রম":["রিকশা","সিএনজি","দিনমজুর","কুলি ও বহনকারী"],
 "খাবার ও অনুষ্ঠান":["কেক ও গিফট","বিয়ে ও অনুষ্ঠান","ক্যাটারিং","কমিউনিটি সেন্টার"],
 "গাড়ি":["গাড়ি কেনাবেচা","গাড়ি ভাড়া","চালকসহ গাড়ি"]}};
-let type="online",balance=25480,holdAmt=0,entered=false,userName="ডেমো ব্যবহারকারী";
-function enterApp(){entered=true;welcome.style.display="none";auth.classList.add("hide");show("home");render();fillServices()}
-function demoLogin(){userName="ডেমো ব্যবহারকারী";pName.textContent=userName;verifyLine.textContent="ডেমো মোড, যাচাই ছাড়া";enterApp()}
+let type="online",balance=25450,holdAmt=3200,entered=false,userName="মোঃ আরিফ হোসেন";
+function enterApp(){entered=true;welcome.style.display="none";auth.classList.add("hide");show("home");render();fillServices();seedHistory()}
+function demoLogin(){enterApp()}
 function startAuth(){welcome.style.display="none";auth.classList.remove("hide")}
 function show(id){if(!entered){alert("আগে ডেমো লগইন বা যাচাই করুন");return}
 ["home","post","profile","support"].forEach(x=>document.getElementById(x).classList.toggle("hide",x!==id))}
 function verify(){
  if(!name.value||!nid.value||otp.value!=="1234"||!face.files.length||!statement.files.length||!bank.value){
   authMsg.textContent="সব তথ্য, OTP, ফেস ছবি ও স্টেটমেন্ট বাধ্যতামূলক";return}
- userName=name.value;pName.innerHTML=userName+' <span class="badge">✔ যাচাইকৃত</span>';
- verifyLine.textContent="NID ✔ ফেস ✔ মোবাইল ✔ ইমেইল ✔";
- pBank.textContent="****"+bank.value.slice(-4);enterApp();txn("অ্যাকাউন্ট যাচাই সম্পূর্ণ",0)}
+ userName=name.value;pName.textContent=userName;pBank.textContent="•••• "+bank.value.slice(-4);enterApp()}
 function setType(t){type=t;tabOn.classList.toggle("on",t==="online");tabOff.classList.toggle("on",t==="offline");render()}
-function render(){
- const q=(search.value||"").trim();sections.innerHTML="";services.innerHTML="";
+function render(){const q=(search.value||"").trim();sections.innerHTML="";services.innerHTML="";
  Object.entries(DATA[type]).forEach(([sec,list])=>{
-  sections.innerHTML+=`<div class="sec" onclick="search.value='${sec}';render()"><b>${sec}</b><br><small>${list.length}টি সার্ভিস</small></div>`;
+  sections.innerHTML+=`<div class="sec" onclick="search.value='${sec}';render()"><div class="ic">${ICONS[sec]||"•"}</div>${sec}</div>`;
   list.filter(s=>!q||s.includes(q)||sec.includes(q)).forEach(s=>{
-   services.innerHTML+=`<div class="card"><b>${s}</b> <span class="badge">✔ যাচাইকৃত সেবাদাতা</span><br>
-   <small>${sec} • টাকা Escrow-তে হোল্ড থাকবে</small><br>
-   <button onclick="order('${s}')">অর্ডার করুন</button></div>`})})}
+   services.innerHTML+=`<div class="card svc"><div><b>${s}</b> <span class="badge">✔</span><br>
+   <small>${sec} • টাকা Escrow-তে হোল্ড</small></div>
+   <button class="btn" onclick="order('${s}')">অর্ডার</button></div>`})})}
 function fillServices(){postService.innerHTML="";
  Object.values(DATA).forEach(o=>Object.values(o).flat().forEach(s=>postService.innerHTML+=`<option>${s}</option>`))}
-function sign(amount){
- let n=prompt("ডিজিটাল সাইন: পুরো নাম টাইপ করুন",userName);
- if(!n)return false;
- if(amount>5000){let o=prompt("৫ হাজারের উপরে: OTP লিখুন (ডেমো 1234)");if(o!=="1234"){alert("OTP ভুল");return false}}
- return true}
-function order(service){
- let amount=+prompt(service+" এর দাম টাকা লিখুন","1000");if(!amount)return;
+function order(service){let amount=+prompt(service+" এর দাম টাকা","1000");if(!amount)return;
  if(amount>balance-holdAmt){alert("ব্যালেন্স যথেষ্ট নয়");return}
- if(!sign(amount))return;
+ let n=prompt("ডিজিটাল সাইন: পুরো নাম টাইপ করুন",userName);if(!n)return;
+ if(amount>5000&&prompt("৫ হাজারের উপরে OTP (ডেমো 1234)")!=="1234"){alert("OTP ভুল");return}
  holdAmt+=amount;updateWallet();
- orders.innerHTML+=`<div class="row"><span>${service}<br><small>টাকা হোল্ডে, হাতে পাওয়ার পর রিলিজ</small></span><b>৳ ${amount}</b></div>
- <button onclick="release(this,${amount})">পণ্য / কাজ হাতে পেয়েছি, টাকা রিলিজ করুন</button>`;
- txn("অর্ডারে হোল্ড: "+service,-amount);alert("অর্ডার সম্পূর্ণ, টাকা Escrow-তে হোল্ড আছে")}
-function release(btn,amount){holdAmt-=amount;balance-=amount;btn.textContent="টাকা রিলিজ সম্পূর্ণ";btn.disabled=true;updateWallet();txn("টাকা রিলিজ",-amount)}
-function addPost(){
- if(!title.value||!price.value){alert("নাম ও দাম বাধ্যতামূলক");return}
+ orders.innerHTML+=`<div class="txn"><div class="ic">⏸</div><div>${service}<br><small>টাকা হোল্ডে, হাতে পাওয়ার পর রিলিজ</small></div><b class="hold">৳ ${amount}</b></div>
+ <button class="btn" onclick="release(this,${amount})">হাতে পেয়েছি, টাকা রিলিজ করুন</button>`;
+ txn("হোল্ড: "+service,-amount);alert("অর্ডার সম্পূর্ণ, টাকা Escrow-তে হোল্ড")}
+function release(btn,amount){holdAmt-=amount;balance-=amount;btn.textContent="টাকা রিলিজ সম্পূর্ণ";btn.disabled=true;updateWallet();txn("রিলিজ",-amount)}
+function addPost(){if(!title.value||!price.value){alert("নাম ও দাম বাধ্যতামূলক");return}
  let d=Math.min(7,Math.max(1,+confirmDays.value||3));
  posts.innerHTML+=`<div class="card"><b>${title.value}</b><br>${postService.value}<br>দাম: ৳ ${price.value}<br>
- <small>নিশ্চিত / আপত্তির সময়: ${d} দিন • পণ্য হাতে পাওয়ার পর টাকা রিলিজ</small></div>`;
- alert("পোস্ট প্রকাশ হয়েছে")}
-function txn(label,amount){
- history.innerHTML=`<div class="row"><span>${label}<br><small>${new Date().toLocaleString("bn-BD")}</small></span><b>${amount>0?"+":""} ৳ ${amount}</b></div>`+history.innerHTML;
+ <small>নিশ্চিত / আপত্তি: ${d} দিন • হাতে পাওয়ার পর টাকা রিলিজ</small></div>`;alert("পোস্ট প্রকাশ হয়েছে")}
+function seedHistory(){if(history.innerHTML)return;
+ [["ডিপোজিট","বিকাশ • TXN 784521",10000],["উইথড্র","ব্যাংক • TXN 784390",-5000],
+  ["হোল্ড","ফ্রিল্যান্সার পেমেন্ট • TXN 784211",3200],["রিলিজ","হোল্ড থেকে রিলিজ • TXN 783980",8500]
+ ].forEach(([l,s,a])=>addTxn(l,s,a))}
+function addTxn(label,sub,amount){
+ const ic=label.includes("ডিপোজিট")?"↓":label.includes("উইথড্র")?"↑":label.includes("হোল্ড")?"◷":"✔";
+ const cls=amount<0?"neg":label.includes("হোল্ড")?"hold":"";
+ history.innerHTML=`<div class="txn"><div class="ic">${ic}</div><div>${label}<br><small>${sub}</small></div>
+ <b class="${cls}">${amount>0?"+":"-"} ৳ ${Math.abs(amount).toLocaleString()}</b></div>`+history.innerHTML}
+function txn(label,amount){addTxn(label,new Date().toLocaleString("bn-BD"),amount);
  if(label==="ডিপোজিট"||label==="উইথড্র")balance+=amount;updateWallet()}
-function updateWallet(){bal.textContent="৳ "+balance;hold.textContent="৳ "+holdAmt;free.textContent="৳ "+(balance-holdAmt)}
-</script>
-</body>
-</html>
+function updateWallet(){bal.textContent="৳ "+balance.toLocaleString()+".০০";
+ hold.textContent="৳ "+holdAmt.toLocaleString()+".০০";
+ free.textContent="৳ "+(balance-holdAmt).toLocaleString()+".০০"}
+</script></body></html>
